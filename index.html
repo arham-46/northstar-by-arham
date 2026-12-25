@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Northstar — thoughtful tools and ideas for a better everyday.">
+  <title>Northstar — Make room for what matters</title>
+  <style>
+    :root {
+      --ink: #17231f;
+      --muted: #66736d;
+      --paper: #f7f8f4;
+      --green: #245b49;
+      --lime: #d7f36a;
+      --line: #e4e9e2;
+      --white: #fff;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247,248,244,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(228,233,226,.8);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.6px; font-size: 1.2rem; }
+    .brand-mark {
+      width: 32px; height: 32px; display: grid; place-items: center;
+      border-radius: 11px; background: var(--green); color: var(--lime); font-size: 18px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; color: #53615a; font-size: .92rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 0; border-radius: 999px; background: var(--green); color: white;
+      padding: 13px 21px; font-weight: 700; font-size: .92rem; cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .nav-cta:hover, .button:hover { background: #174333; transform: translateY(-2px); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 12px; font-size: 1.2rem; }
+    .hero { padding: 88px 0 78px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 54px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-weight: 800; font-size: .76rem; letter-spacing: 1.5px; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 22px; height: 2px; background: #91b84d; }
+    h1 { margin: 19px 0 20px; max-width: 620px; font-size: clamp(3rem, 6vw, 5.25rem); line-height: .99; letter-spacing: -4px; font-weight: 800; }
+    h1 span { color: var(--green); }
+    .hero-copy { max-width: 510px; color: var(--muted); font-size: 1.08rem; margin: 0 0 30px; }
+    .hero-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .text-link { color: var(--green); font-weight: 750; }
+    .text-link span { font-size: 1.2rem; margin-left: 5px; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 38px; color: var(--muted); font-size: .86rem; }
+    .avatars { display: flex; }
+    .avatar { width: 31px; height: 31px; margin-left: -7px; border: 2px solid var(--paper); border-radius: 50%; display: grid; place-items: center; color: white; font-size: .65rem; font-weight: 800; }
+    .avatar:first-child { margin-left: 0; background: #b8785c; }
+    .avatar:nth-child(2) { background: #526d91; }
+    .avatar:nth-child(3) { background: #9b9a55; }
+    .avatar:nth-child(4) { background: #8b6b9e; }
+    .visual { min-height: 450px; position: relative; display: grid; place-items: center; }
+    .visual-bg { position: absolute; width: 88%; height: 88%; border-radius: 48% 52% 42% 58% / 48% 43% 57% 52%; background: #e4edda; transform: rotate(-8deg); }
+    .feature-card {
+      position: relative; width: min(390px, 90%); padding: 25px; border-radius: 26px;
+      background: white; box-shadow: 0 24px 70px rgba(29,55,42,.13); transform: rotate(3deg);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .78rem; font-weight: 700; }
+    .status { background: #eff7dd; color: #55752b; padding: 6px 10px; border-radius: 99px; }
+    .art {
+      height: 190px; margin: 20px 0; border-radius: 18px; overflow: hidden; position: relative;
+      background: linear-gradient(145deg, #a9c7a7, #dce9c9 55%, #f1d9a6);
+    }
+    .sun { position: absolute; width: 76px; height: 76px; border-radius: 50%; background: #f9f0c8; top: 27px; right: 47px; }
+    .hill { position: absolute; bottom: -48px; width: 120%; height: 145px; border-radius: 50% 50% 0 0; background: #638c69; transform: rotate(-9deg); left: -20px; }
+    .hill.two { bottom: -75px; left: 100px; background: #315e4c; transform: rotate(9deg); }
+    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat { padding: 13px; border-radius: 14px; background: #f5f7f2; }
+    .stat strong { display: block; font-size: 1.25rem; letter-spacing: -.5px; }
+    .stat small { color: var(--muted); }
+    .float-tag { position: absolute; right: 0; bottom: 37px; background: var(--lime); padding: 14px 18px; border-radius: 15px; font-weight: 800; box-shadow: 0 12px 28px #78904b2b; transform: rotate(-5deg); }
+    section { padding: 76px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 32px; }
+    .section-head h2 { margin: 10px 0 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -1.8px; }
+    .section-head p { max-width: 390px; margin: 0; color: var(--muted); }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature {
+      background: white; border: 1px solid var(--line); border-radius: var(--radius); padding: 27px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .feature:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(29,55,42,.07); }
+    .feature-icon { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 15px; background: #edf4e7; color: var(--green); font-size: 1.35rem; }
+    .feature h3 { margin: 21px 0 8px; font-size: 1.17rem; }
+    .feature p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .band { background: #1e4b3d; color: white; }
+    .band-inner { display: flex; justify-content: space-between; align-items: center; gap: 35px; }
+    .band h2 { max-width: 620px; margin: 0; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -1.8px; }
+    .band p { color: #c3d6ca; max-width: 440px; margin: 14px 0 0; }
+    .button.light { background: var(--lime); color: var(--ink); white-space: nowrap; }
+    .button.light:hover { background: #e5ff8c; }
+    footer { padding: 28px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--muted); font-size: .86rem; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a:hover { color: var(--green); }
+    @media (max-width: 800px) {
+      .hero { padding-top: 60px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 10px; }
+      .visual { min-height: 390px; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .band-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .nav { height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 24px 24px;
+        background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 17px;
+      }
+      .nav-links.open { display: flex; }
+      h1 { letter-spacing: -2.6px; }
+      .hero { padding: 52px 0 40px; }
+      .visual { min-height: 340px; }
+      .feature-card { padding: 18px; }
+      .art { height: 150px; }
+      .float-tag { right: -3px; bottom: 12px; }
+      section { padding: 58px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .features { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Northstar home"><span class="brand-mark">✳</span> northstar</a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#about">Our approach</a>
+        <a href="#features">What we value</a>
+        <a href="#contact">Get in touch</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">A little more intentional</div>
+          <h1>Make room for <span>what matters.</span></h1>
+          <p class="hero-copy">A calmer way to move through big ideas and everyday moments. Northstar brings thoughtful design, useful tools, and a fresh perspective together.</p>
+          <div class="hero-actions">
+            <a class="button" href="#about">Explore Northstar <span>↗</span></a>
+            <a class="text-link" href="#features">Discover our approach <span>→</span></a>
+          </div>
+          <div class="hero-note">
+            <div class="avatars" aria-hidden="true"><span class="avatar">AM</span><span class="avatar">JL</span><span class="avatar">SK</span><span class="avatar">+</span></div>
+            <span>Built around people, not noise.</span>
+          </div>
+        </div>
+        <div class="visual" aria-label="Illustration of a peaceful green landscape">
+          <div class="visual-bg"></div>
+          <div class="feature-card">
+            <div class="card-top"><span>YOUR DAILY RESET</span><span class="status">In balance ✦</span></div>
+            <div class="art"><div class="sun"></div><div class="hill"></div><div class="hill two"></div></div>
+            <div class="mini-stats">
+              <div class="stat"><strong>01</strong><small>Start with clarity</small></div>
+              <div class="stat"><strong>∞</strong><small>Room to grow</small></div>
+            </div>
+          </div>
+          <div class="float-tag">Less noise. More meaning. ✳</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">A better way forward</div><h2>Good things happen<br>when things feel simple.</h2></div>
+          <p>We believe the best experiences don't compete for your attention. They earn it by being clear, considered, and genuinely useful.</p>
+        </div>
+        <div class="features" id="features">
+          <article class="feature"><div class="feature-icon">✧</div><h3>Clarity first</h3><p>Make the important things easier to see, understand, and act on. No clutter, no unnecessary complexity.</p></article>
+          <article class="feature"><div class="feature-icon">⌁</div><h3>Thoughtful by design</h3><p>Every detail has a purpose. We focus on experiences that feel natural, welcoming, and easy to use.</p></article>
+          <article class="feature"><div class="feature-icon">↗</div><h3>Always evolving</h3><p>Small, consistent steps create meaningful progress. Stay curious, keep learning, and move forward.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="contact">
+      <div class="wrap band-inner">
+        <div><h2>Your next good idea starts somewhere.</h2><p>Take a moment, find your direction, and make the next step count.</p></div>
+        <a class="button light" href="mailto:hello@northstar.example">Say hello <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home"><span class="brand-mark">✳</span> northstar</a>
+      <span>© <span id="year"></span> Northstar Studio. Made for better days.</span>
+      <div class="footer-links"><a href="#about">About</a><a href="#features">Values</a><a href="#contact">Contact</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
