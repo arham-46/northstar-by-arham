@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     environment {
-        S3_BUCKET = 'Northstar-by-arham'
+        S3_BUCKET = 'northstar-by-arham'
     }
 
     stages {
@@ -11,7 +11,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/arham-46/Northstar-by-arham.git'
+                    url: 'https://github.com/arham-46/northstar-by-arham.git'
             }
         }
 
